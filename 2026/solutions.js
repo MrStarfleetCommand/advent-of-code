@@ -5,7 +5,7 @@ const puzzles = [
 		await frequency((a, b) => a.count - b.count),
 	],
 	[
-		(async () {
+		(async () => {
 			function mod(n, d) {
 				return ((n % d) + d) % d;
 			}
@@ -28,7 +28,7 @@ const puzzles = [
 			}
 
 			return distance;
-		})();
+		})(),
 	],
 ];
 document.querySelector('table').append(await buildTable(puzzles));
