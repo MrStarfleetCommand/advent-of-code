@@ -4,6 +4,32 @@ const puzzles = [
 		await frequency((a, b) => b.count - a.count),
 		await frequency((a, b) => a.count - b.count),
 	],
+	[
+		(async () {
+			function mod(n, d) {
+				return ((n % d) + d) % d;
+			}
+
+			let distance = 0;
+			let pos = 'r';
+			const program = (await (await fetch('input-2.txt')).text()).trim();
+			const waypoints = {
+				r: 0,
+				o: 1,
+				y: 2,
+				g: 3,
+				b: 4,
+				v: 5,
+			};
+
+			for (const waypoint of program) {
+				distance += mod(waypoints[waypoint] - waypoints[pos], 6) || 6;
+				pos = waypoint;
+			}
+
+			return distance;
+		})();
+	],
 ];
 document.querySelector('table').append(await buildTable(puzzles));
 
