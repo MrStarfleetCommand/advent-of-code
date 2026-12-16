@@ -1,4 +1,5 @@
 import {buildTable} from '../script.js';
+import {mod} from '/helpers.js';
 const puzzles = [
 	[
 		await frequency((a, b) => b.count - a.count),
@@ -6,10 +7,6 @@ const puzzles = [
 	],
 	[
 		(async () => {
-			function mod(n, d) {
-				return ((n % d) + d) % d;
-			}
-
 			let distance = 0;
 			let pos = 'r';
 			const program = (await (await fetch('input-2.txt')).text()).trim();
