@@ -1,15 +1,16 @@
-import {buildTable} from '../script.js';
+import {buildTable, getInput} from '../script.js';
 import {mod} from '/helpers.js';
+const input1 = await getInput(1);
+const input2 = await getInput(2);
 const puzzles = [
 	[
-		await frequency((a, b) => b.count - a.count),
-		await frequency((a, b) => a.count - b.count),
+		frequency((a, b) => b.count - a.count),
+		frequency((a, b) => a.count - b.count),
 	],
 	[
-		(async () => {
+		(() => {
 			let distance = 0;
 			let pos = 'r';
-			const program = (await (await fetch('input-2.txt')).text()).trim();
 			const waypoints = {
 				r: 0,
 				o: 1,
@@ -19,7 +20,7 @@ const puzzles = [
 				v: 5,
 			};
 
-			for (const waypoint of program) {
+			for (const waypoint of input2) {
 				distance += mod(waypoints[waypoint] - waypoints[pos], 6) || 6;
 				pos = waypoint;
 			}
@@ -28,10 +29,9 @@ const puzzles = [
 		})(),
 	],
 ];
-document.querySelector('table').append(await buildTable(puzzles));
 
-async function frequency(sortAlgorithm) {
-	const numbers = (await (await fetch('input-1.txt')).text()).trim().split('\n').map(Number);
+function frequency(sortAlgorithm) {
+	const numbers = input1.split('\n').map(Number);
 	const frq = [];
 
 	function getItemFromList(i) {
@@ -54,3 +54,5 @@ async function frequency(sortAlgorithm) {
 	frq.sort(sortAlgorithm);
 	return frq[0].val * frq[1].val * frq[2].val;
 }
+
+document.querySelector('table').append(buildTable(puzzles));
