@@ -2,7 +2,7 @@ import {buildTable} from '../script.js';
 const puzzles = [
 	[
 		async () => {
-			const numbers = (await (await fetch('input-1.txt')).text()).trim().split('\n').map(Number);
+			const numbers = (await (await fetch('/advent-of-code/2026/input-1.txt')).text()).trim().split('\n').map(Number);
 			const frq = [];
 
 			function getItemFromList(i) {
