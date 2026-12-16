@@ -8,7 +8,7 @@ export async function buildTable(puzzles) {
 		for (const solution of puzzles[i]) {
 			const cell = document.createElement('td');
 			row.append(cell);
-			cell.innerText = await solution();
+			cell.innerText = await solution;
 		}
 		tbody.append(row);
 	}
